@@ -26,11 +26,11 @@ def filter(image, size, sigma):
     output = np.clip(output, 0, 255).astype(np.uint8)
     return output
 
-IMAGE = '/home/lihaoxuan/robocup/cv1/image.png'
+IMAGE = '/home/lihaoxuan/robocup/cv1/robin.png'
 image = cv2.imread(IMAGE, cv2.IMREAD_COLOR)
-#filtered0 = filter(image, 5, 1.0)
+image = cv2.resize(image, (0, 0), fx=0.25, fy=0.25) #没招了，图片有一点点大:)
+filtered0 = filter(image, 5, 1.0)
 filtered1 = filter(image, 15, 3.0)
 filtered2 = filter(image, 25, 5.0)
-#cv2.imwrite('/home/lihaoxuan/robocup/cv1/000.png', filtered0)
-cv2.imwrite('/home/lihaoxuan/robocup/cv1/111.png', filtered1)
-cv2.imwrite('/home/lihaoxuan/robocup/cv1/222.png', filtered2)
+result = np.hstack((image, filtered0, filtered1, filtered2))
+cv2.imwrite('/home/lihaoxuan/robocup/cv1/task2.png', result)

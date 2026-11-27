@@ -1,5 +1,6 @@
 import numpy as np
 import cv2
+import matplotlib.pyplot as plt
 
 def kernel(size, sigma):
     r = size // 2
@@ -10,27 +11,24 @@ def kernel(size, sigma):
     kernel /= np.sum(kernel)
     return kernel
 
-def filter(image, size, sigma):
-    ker = kernel(size, sigma)
-    r = size // 2
+params = [(5, 1.0), (15, 2.0), (25, 3.0)]
 
-    padded = np.pad(image, ((r, r), (r, r), (0, 0)), mode='reflect')
-    
-    height, width = image.shape[:2]
-    output = np.zeros((height, width, 3), dtype=np.float64)
-    for i in range(height):
-        for j in range(width):
-            for k in range(3):
-                region = padded[i:i+size, j:j+size, k]
-                output[i, j, k] = np.sum(region * ker)
-    output = np.clip(output, 0, 255).astype(np.uint8)
-    return output
+for i, (size, sigma) in enumerate(params):
 
-IMAGE = '/home/lihaoxuan/robocup/cv1/image.png'
-image = cv2.imread(IMAGE, cv2.IMREAD_COLOR)
-#filtered0 = filter(image, 5, 1.0)
-filtered1 = filter(image, 15, 3.0)
-filtered2 = filter(image, 25, 5.0)
-#cv2.imwrite('/home/lihaoxuan/robocup/cv1/000.png', filtered0)
-cv2.imwrite('/home/lihaoxuan/robocup/cv1/111.png', filtered1)
-cv2.imwrite('/home/lihaoxuan/robocup/cv1/222.png', filtered2)
+    kernel1 = kernel(size, sigma)
+
+    k = cv2.getGaussianKernel(size, sigma)
+    kernel2 = k @ k.T
+
+    plt.subplot(3, 2, 2*i + 1)
+    plt.imshow(kernel1, cmap='viridis')
+    plt.title(f'manual: {size}x{size}, sigma={sigma}')
+    plt.colorbar()
+
+    plt.subplot(3, 2, 2*i + 2)
+    plt.imshow(kernel2, cmap='viridis')
+    plt.title(f'cv2: {size}x{size}, sigma={sigma}')
+    plt.colorbar()
+
+plt.tight_layout()
+plt.show()
