@@ -23,7 +23,7 @@ def sobel(image):
     result = (result / np.max(result) * 255).astype(np.uint8)
     return result
 
-image = cv2.imread('robin.png', cv2.IMREAD_GRAYSCALE)
+image = cv2.imread('ayaka.png', cv2.IMREAD_GRAYSCALE)
 image = cv2.resize(image, (0, 0), fx=0.25, fy=0.25)
 image = image.astype(np.float64)
 

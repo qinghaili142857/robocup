@@ -23,7 +23,7 @@ def nms(R, threshold):
                     result[i, j] = 255
     return result
 
-image = cv2.imread('robin.png', cv2.IMREAD_COLOR)
+image = cv2.imread('ayaka.png', cv2.IMREAD_COLOR)
 image = cv2.resize(image, (0, 0), fx=0.25, fy=0.25)
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 blur = cv2.GaussianBlur(gray, (5, 5), 1.0)
@@ -34,5 +34,5 @@ corners = nms(R, 0.01 * R.max())
 result = image.copy()
 y, x = np.where(corners == 255)
 for i, j in zip(y, x):
-    cv2.circle(result, (j, i), 4, (0, 0, 255), -1)
+    cv2.circle(result, (j, i), 2, (0, 0, 255), -1)
 cv2.imwrite('3.png', result)

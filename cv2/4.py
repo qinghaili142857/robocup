@@ -13,32 +13,8 @@ def zhifang(image):
 
     return table[image]
 
-image = cv2.imread('robin.png', cv2.IMREAD_GRAYSCALE)
+image = cv2.imread('ayaka.png', cv2.IMREAD_GRAYSCALE)
 image = cv2.resize(image, (0, 0), fx=0.25, fy=0.25)
 result = zhifang(image)
-
-plt.figure(figsize=(12, 8))
-
-plt.subplot(2, 2, 1)
-plt.imshow(image, cmap='gray')
-plt.title('Original Image')
-plt.axis('off')
-
-plt.subplot(2, 2, 2)
-plt.imshow(result, cmap='gray')
-plt.title('Equalized Image')
-plt.axis('off')
-
-plt.subplot(2, 2, 3)
-plt.hist(image.flatten(), bins=256, range=(0, 256))
-plt.title('Original Histogram')
-
-plt.subplot(2, 2, 4)
-plt.hist(result.flatten(), bins=256, range=(0, 256))
-plt.title('Equalized Histogram')
-
-plt.tight_layout()
-plt.savefig('histogram.png', dpi=300, bbox_inches='tight')
-plt.show()
-
-cv2.imwrite('equalized.png', result)
+output = np.hstack((image, result))
+cv2.imwrite('4.png', output)
